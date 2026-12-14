@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEventHandler } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Printer, Sun, X } from "lucide-react";
 
 import { landingContent } from "@/content/landing.pl";
 import { siteConfig } from "@/config/site";
@@ -7,7 +7,25 @@ import { useClientReady } from "@/context/client-ready";
 import "./site-header.css";
 
 const menuId = "mobile-navigation";
-const mobileMenuControl = "mobile-menu-control inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-ivory)] text-[var(--color-olive)] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]";
+const mobileMenuControl = "mobile-menu-control header-control inline-flex";
+
+function ThemeToggle() {
+  // The shared theme script also keeps the standalone print editor in sync.
+  const dark = document.documentElement.dataset.theme === "dark";
+  return (
+    <button
+      type="button"
+      className="header-control theme-toggle inline-flex"
+      data-theme-toggle
+      aria-label="Tryb ciemny"
+      aria-pressed={dark}
+      title={dark ? "Włącz tryb jasny" : "Włącz tryb ciemny"}
+    >
+      <Moon aria-hidden="true" className="theme-moon" />
+      <Sun aria-hidden="true" className="theme-sun" />
+    </button>
+  );
+}
 
 function MobileLinks({ available, onClick }: { available: boolean; onClick?: MouseEventHandler<HTMLAnchorElement> }) {
   return (
@@ -15,7 +33,7 @@ function MobileLinks({ available, onClick }: { available: boolean; onClick?: Mou
       {landingContent.navigation.items.map((item) => (
         <a
           key={item.target}
-          className="rounded-xl px-4 py-3 font-bold text-[var(--color-olive)] transition-colors hover:bg-white/70"
+          className="rounded-xl px-4 py-3 font-bold text-[var(--color-olive)] transition-colors hover:bg-[var(--color-brand-soft)]"
           href={siteConfig.links[item.target]}
           tabIndex={available ? undefined : -1}
           onClick={onClick}
@@ -87,29 +105,22 @@ export default function SiteHeader() {
           }
         }}
       >
-        <div className="site-container flex min-h-[4.5rem] items-center justify-between gap-4 py-3">
-          <a href={siteConfig.links.home} aria-label={`Strona główna serwisu ${siteConfig.name}`} className="flex shrink-0 items-center gap-2 sm:gap-3" onClick={open ? followMobileLink : undefined}>
-            <img
-              src={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp`}
-              srcSet={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp 96w, ${import.meta.env.BASE_URL}od-swoich-pin-192.webp 192w`}
-              sizes="44px"
-              width="48"
-              height="48"
-              alt=""
-              decoding="async"
-              className="size-11 object-contain"
-            />
-            <span className="whitespace-nowrap font-display text-[1.6rem] font-semibold leading-none tracking-[-0.02em] text-[var(--color-brand)] sm:text-[1.85rem]">{siteConfig.name}</span>
+        <div className="site-container header-row flex min-h-[4.5rem] items-center py-3">
+          <a href={siteConfig.links.home} aria-label={`Strona główna serwisu ${siteConfig.name}`} className="mr-auto min-w-0" onClick={open ? followMobileLink : undefined}>
+            <img className="brand-logo" src="/branding/odswoich-logo-poziome-color.svg" width="220" height="55" alt={siteConfig.name} />
+            <img className="brand-logo brand-logo-dark" src="/branding/odswoich-logo-poziome-on-dark.svg" width="220" height="55" alt={siteConfig.name} />
           </a>
 
-          <nav aria-label={landingContent.navigation.ariaLabel} className="hidden items-center gap-7 lg:flex">
+          <nav aria-label={landingContent.navigation.ariaLabel} className="hidden items-center desktop-nav lg:flex">
             {landingContent.navigation.items.map((item) => (
-              <a key={item.target} className="nav-link" href={siteConfig.links[item.target]}>
+              <a key={item.target} className={item.target === "materials" ? "nav-print" : "nav-link"} href={siteConfig.links[item.target]}>
+                {item.target === "materials" && <Printer size={18} aria-hidden="true" />}
                 {item.label}
               </a>
             ))}
           </nav>
 
+          <div className="theme-slot">{clientReady && <ThemeToggle />}</div>
           {clientReady ? (
             <button
               ref={menuButtonRef}

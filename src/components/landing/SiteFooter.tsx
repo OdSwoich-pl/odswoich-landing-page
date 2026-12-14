@@ -11,24 +11,13 @@ export default function SiteFooter() {
       <div className="site-container relative z-10 grid gap-10 lg:grid-cols-[1.3fr_.7fr_.8fr]">
         <div>
           <a href={siteConfig.links.home} className="inline-flex items-center gap-3" aria-label={`Strona główna serwisu ${siteConfig.name}`}>
-            <img
-              src={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp`}
-              srcSet={`${import.meta.env.BASE_URL}od-swoich-pin-96.webp 96w, ${import.meta.env.BASE_URL}od-swoich-pin-192.webp 192w`}
-              sizes="48px"
-              width="52"
-              height="52"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="site-footer-logo size-12 object-contain p-1"
-            />
-            <span className="font-display text-3xl font-bold text-[var(--color-ivory)]">{siteConfig.name}</span>
+            <img className="site-footer-logo" src="/branding/odswoich-logo-poziome-on-dark.svg" width="240" height="60" alt={siteConfig.name} loading="lazy" />
           </a>
           <p className="site-footer-description mt-5 max-w-xl leading-7">{content.description}</p>
         </div>
 
         <div>
-          <h2 className="site-footer-heading text-sm font-extrabold uppercase tracking-[0.16em]">{content.navigationLabel}</h2>
+          <h2 className="site-footer-heading text-sm font-bold uppercase">{content.navigationLabel}</h2>
           <nav className="mt-5 flex flex-col gap-3" aria-label="Nawigacja w stopce">
             {landingContent.navigation.items.map((item) => (
               <a key={item.target} className="footer-link" href={siteConfig.links[item.target]}>{item.label}</a>
@@ -37,7 +26,7 @@ export default function SiteFooter() {
         </div>
 
         {siteConfig.social.length > 0 && <div>
-          <h2 className="site-footer-heading text-sm font-extrabold uppercase tracking-[0.16em]">{content.socialLabel}</h2>
+            <h2 className="site-footer-heading text-sm font-bold uppercase">{content.socialLabel}</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {siteConfig.social.map(({ channel, href, label, ariaLabel }) => (
               <a

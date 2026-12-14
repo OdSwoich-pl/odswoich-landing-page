@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
+import { storyUrl } from "@/content/heroArtwork";
 import { getAmbientStoryScene, storyScenes } from "@/content/storyScenes";
 import { atlasScrollState } from "@/lib/atlas-scroll";
 
@@ -28,34 +29,62 @@ describe("atlas storyboard", () => {
       ...original(query), matches: query.includes("prefers-reduced-motion"),
     }));
     render(<HowItWorksSection />);
-    expect(screen.getByTestId("storyboard-visual").parentElement).toHaveAttribute("data-storyboard-motion", "static");
+    expect(screen.getByTestId("storyboard-visual").closest("[data-storyboard-motion]")).toHaveAttribute("data-storyboard-motion", "static");
   });
 
-  it("uses the app illustration in step one but leaves the ambient backdrop unchanged", () => {
+  it("pairs each orchard step with its own artwork distinct from the ambient backdrop", () => {
     const { container } = render(<HowItWorksSection />);
-    const edited = "/landing/atlas-garden-entry-phone-640.webp";
-
-    expect(container.querySelector('[data-storyboard-scene="discovery"] img')).toHaveAttribute("src", edited);
-    const still = container.querySelector('[data-static-scene="discovery"] img');
-    expect(still).toHaveAttribute("src", edited);
-    expect(still).toHaveAttribute("alt", expect.stringContaining("Telefon pokazuje mapę Od Swoich"));
-    expect(getAmbientStoryScene("discovery").mobileSrc).toBe("landing/atlas-garden-entry-640.webp");
+    for (const [id, step, background] of [
+      ["discovery", "mapa", "koszyk"],
+      ["offer", "skrzynka", "furtka"],
+      ["contact", "sad", "chleb"],
+    ] as const) {
+      const mobile = storyUrl(`${step}-640.webp`);
+      const still = container.querySelector(`[data-static-scene="${id}"]`)!;
+      expect(container.querySelector(`[data-storyboard-scene="${id}"] img`)).toHaveAttribute("src", mobile);
+      expect(still.querySelector("img")).toHaveAttribute("src", mobile);
+      expect(still.querySelector("img")).toHaveAttribute("srcset", `${mobile} 640w, ${storyUrl(`${step}-960.webp`)} 960w`);
+      expect(still.querySelector("source")).toHaveAttribute("srcset", `${storyUrl(`${step}-640.avif`)} 640w, ${storyUrl(`${step}-960.avif`)} 960w`);
+      expect(getAmbientStoryScene(id).mobileSrc).toBe(`${background}-640.webp`);
+      expect(getAmbientStoryScene(id).desktopSrc).toBe(`${background}-1440.webp`);
+    }
+    expect(container.querySelector('[data-static-scene="discovery"] img')).toHaveAttribute("alt", expect.stringContaining("na telefonie"));
   });
 
-  it("maps card entry in either direction to a full-strength image as its bottom arrives", () => {
+  it("keeps the first photo until its caption slides behind it, even with two visible steps", () => {
+    const state = (top: number) => atlasScrollState([
+      { top, height: 200 }, { top: top + 90 + 200, height: 160 }, { top: top + 540, height: 180 },
+    ], 340, "outgoing");
+    expect(state(372).photos).toEqual([1, 0, 0]);
+    expect(state(340).photos).toEqual([1, 0, 0]);
+    expect(state(240).photos).toEqual([0.5, 0.5, 0]);
+    expect(state(140).photos).toEqual([0, 1, 0]);
+    expect(state(290).photos).toEqual([0.75, 0.25, 0]);
+  });
+
+  it("keeps the final mobile frame as the photo and last caption scroll away together", () => {
+    const state = (top: number) => atlasScrollState([
+      { top: top - 290, height: 200 }, { top, height: 160 }, { top: top + 250, height: 190 },
+    ], Math.min(340, top + 250 - 32), "outgoing");
+    expect(state(260)).toEqual({ photos: [0, 0.5, 0.5], progress: 0.75 });
+    expect(state(180)).toEqual({ photos: [0, 0, 1], progress: 1 });
+    expect(state(-160)).toEqual({ photos: [0, 0, 1], progress: 1 });
+  });
+
+  it("follows the entering desktop card in either direction", () => {
     const state = (secondTop: number) => atlasScrollState([
       { top: -300, height: 200 }, { top: secondTop, height: 200 }, { top: 1400, height: 300 },
-    ], 800, true);
+    ], 800, "incoming");
     expect(state(800).photos).toEqual([1, 0, 0]);
     expect(state(700).photos).toEqual([0.5, 0.5, 0]);
     expect(state(600).photos).toEqual([0, 1, 0]);
     expect(state(750).photos).toEqual([0.75, 0.25, 0]);
   });
 
-  it("completes the second transition at the bottom of the final card, even when text wraps", () => {
+  it("completes the desktop transition at the bottom of a wrapped caption", () => {
     const state = (top: number) => atlasScrollState([
       { top: -600, height: 100 }, { top: -120, height: 200 }, { top, height: 320 },
-    ], 800, true);
+    ], 800, "incoming");
     expect(state(480)).toEqual({ photos: [0, 0, 1], progress: 1 });
     expect(state(640)).toEqual({ photos: [0, 0.5, 0.5], progress: 0.75 });
     expect(state(800)).toEqual({ photos: [0, 1, 0], progress: 0.5 });

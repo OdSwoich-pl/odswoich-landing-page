@@ -2,9 +2,11 @@ import { MotionConfig } from "framer-motion";
 
 import { ForLocalPlacesSection, ForLocalsSection } from "@/components/landing/AudienceSections";
 import { AmbientStoryChapter, AmbientStorySequence } from "@/components/landing/AmbientStorySequence";
+import CommunitySection from "@/components/landing/CommunitySection";
 import FaqSection from "@/components/landing/FaqSection";
 import HeroSection from "@/components/landing/HeroSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
+import PrintSection from "@/components/landing/PrintSection";
 import SiteFooter from "@/components/landing/SiteFooter";
 import SiteHeader from "@/components/landing/SiteHeader";
 import WhySection from "@/components/landing/WhySection";
@@ -23,19 +25,21 @@ export default function Index() {
         <SiteHeader />
         <main id="tresc-glowna" tabIndex={-1}>
           <HeroSection />
-          <WhySection />
+          <ForLocalsSection />
           <HowItWorksSection />
           <AmbientStorySequence initialScene="discovery">
             <AmbientStoryChapter scene="discovery">
-              <ForLocalsSection />
+              <WhySection />
             </AmbientStoryChapter>
             <AmbientStoryChapter scene="offer">
               <ForLocalPlacesSection />
             </AmbientStoryChapter>
             <AmbientStoryChapter scene="contact">
-              <FaqSection />
+              <PrintSection />
             </AmbientStoryChapter>
           </AmbientStorySequence>
+          <FaqSection />
+          <CommunitySection />
         </main>
         <SiteFooter />
       </div>

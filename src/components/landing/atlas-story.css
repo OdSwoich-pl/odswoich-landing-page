@@ -9,7 +9,7 @@
 }
 
 .atlas-story-heading .section-title { margin-block: .65rem .8rem; }
-.atlas-story-heading .section-lead { max-inline-size: 55ch; }
+.atlas-story-heading .section-lead { max-inline-size: 55ch; text-wrap: balance; }
 .atlas-story-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
@@ -18,11 +18,12 @@
   --atlas-photo-height: min(clamp(20rem, 49vw, 33rem), calc(100svh - 8rem));
 }
 
+.atlas-story-rail { display: contents; }
 .atlas-story-stage, .atlas-static-frame {
   isolation: isolate;
   overflow: hidden;
-  background: #202b2b;
-  border-radius: .375rem;
+  background: var(--color-surface);
+  border-radius: .85rem;
 }
 .atlas-story-stage {
   position: sticky;
@@ -34,14 +35,19 @@
 .atlas-story-stage { background: #000; }
 .atlas-story picture, .atlas-story picture img { display: block; width: 100%; height: 100%; }
 .atlas-story picture img { object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-story-layer picture { transform: translateY(var(--illustration-drift, 0%)) scale(1.03); }
+}
 .atlas-story-layer[data-storyboard-scene="contact"] img,
 .atlas-static-frame[data-static-scene="contact"] img { object-position: 60% 50%; }
 
+.atlas-story-layer[data-storyboard-scene="offer"] img,
+.atlas-static-frame[data-static-scene="offer"] img { object-position: center 70%; }
 .atlas-route {
   position: absolute; left: clamp(.6rem, 1.4vw, 1.1rem); bottom: clamp(.6rem, 1.4vw, 1.1rem);
   width: clamp(4.5rem, 6.5vw, 6.25rem); height: auto;
-  background: var(--color-surface, #f5f6f2); color: var(--color-ink, #202b2b);
-  border-radius: .125rem;
+  background: var(--color-surface); color: var(--color-ink);
+  border-radius: 2rem;
 }
 .atlas-route-ink { stroke-dashoffset: var(--atlas-route-remaining, .92); }
 
@@ -55,45 +61,75 @@
 .atlas-static-frame { display: none; }
 .atlas-story-copy { max-inline-size: 32rem; padding-block: 1.25rem; }
 .atlas-step-index {
-  display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem;
-  color: var(--color-ink-muted); font-size: .9rem; letter-spacing: .025em; font-weight: 600;
+  display: flex; align-items: center; gap: .55rem; margin: 0 0 .75rem;
+  color: var(--color-olive); font-size: .9375rem; letter-spacing: .015em; font-weight: 700;
 }
 .atlas-step-number {
   display: inline-flex; flex: none; align-items: center; gap: .55rem;
-  color: var(--color-brand); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--color-brand); font-variant-numeric: tabular-nums;
 }
 .atlas-step-number::after {
   content: ""; inline-size: .24rem; block-size: .24rem; border-radius: 50%;
-  background: #9a7429;
+  background: var(--color-sun-ink);
 }
 .atlas-step-icon { inline-size: 1.15rem; block-size: 1.15rem; flex: none; color: var(--color-brand); }
 .atlas-story-copy h3 {
   max-inline-size: 17ch; margin: 0; color: var(--color-ink);
-  font-family: var(--font-titles); font-weight: 600;
-  font-size: clamp(2.05rem, 3.4vw, 3.45rem); letter-spacing: -.022em; line-height: 1.1;
+  font-family: var(--font-titles); font-weight: 700;
+  font-size: clamp(1.625rem, 1.375rem + 1.25vw, 2.75rem); letter-spacing: var(--title-tracking); line-height: 1.18;
 }
 .atlas-step-description {
-  max-inline-size: 41ch; margin: 1.05rem 0 0; color: var(--color-ink-muted);
-  font-size: clamp(1.0625rem, 1.35vw, 1.2rem); line-height: 1.5;
+  max-inline-size: 40ch; margin: .85rem 0 0; color: var(--color-ink-muted);
+  font-size: var(--lead-size); line-height: 1.55; text-wrap: balance;
 }
 
 @media (max-width: 899px) {
   .atlas-story-layout {
-    grid-template-columns: minmax(0, 1fr); gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 0;
     --atlas-photo-height: min(38svh, 24rem, 68vw);
+    --atlas-copy-gap: 2rem;
+    --atlas-step-gap: clamp(80px, 11svh, 100px);
   }
-  .atlas-story-stage, .atlas-story-list { grid-area: 1 / 1; }
-  .atlas-story-stage { top: 5rem; z-index: 1; }
+  /* The sticky area ends before the last caption. Let the final picture
+     scroll away with its caption, without an extra screen of blank paper. */
+  .atlas-story-rail {
+    display: block;
+    grid-area: 1 / 1 / -2 / 2;
+    align-self: stretch;
+    margin-bottom: var(--atlas-copy-gap);
+    pointer-events: none;
+  }
+  .atlas-story-stage {
+    top: 5rem;
+    z-index: 1;
+    pointer-events: auto;
+    /* Mask the moving text at the rounded corners and soften its exit. */
+    box-shadow: 0 0 0 .875rem var(--color-surface),
+                0 1.4rem .8rem -.1rem var(--color-surface);
+  }
   .atlas-story-list {
-    position: relative; z-index: 2; pointer-events: none;
-    display: grid; gap: var(--atlas-photo-height);
-    padding-block: calc(var(--atlas-photo-height) + 1.25rem) var(--atlas-photo-height);
+    display: grid;
+    grid-area: 1 / 1 / -1 / 2;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+    gap: 0;
+  }
+  /* Let older mobile browsers place the steps on the parent grid directly. */
+  @supports not (grid-template-rows: subgrid) {
+    .atlas-story-list { display: contents; }
+    .atlas-story-step { grid-column: 1; }
+    .atlas-story-step:first-child { grid-row: 1; }
+    .atlas-story-step:nth-child(2) { grid-row: 2; }
+    .atlas-story-step:last-child { grid-row: 3; }
   }
   .atlas-story-step { display: block; min-block-size: 0; }
+  .atlas-story-step:first-child { padding-top: calc(var(--atlas-photo-height) + var(--atlas-copy-gap)); }
+  .atlas-story-step:not(:last-child) { padding-bottom: var(--atlas-step-gap); }
   .atlas-story-step + .atlas-story-step { border: 0; }
   .atlas-story-copy {
-    pointer-events: auto; padding: 1rem .125rem 1.15rem; max-inline-size: none;
-    /* Keep copy on solid paper even where the card overlaps the sticky image. */
+    padding: 0 .125rem; max-inline-size: none;
     background-color: var(--color-surface);
   }
   .atlas-story-copy h3 { max-inline-size: 19ch; }
@@ -103,8 +139,9 @@
    This also covers short landscape phones, print and script-free browsers. */
 @media (prefers-reduced-motion: reduce), (max-width: 899px) and (max-height: 519px), print, (scripting: none) {
   .atlas-story-layout { display: block; }
-  .atlas-story-stage { display: none; }
-  .atlas-story-list { display: grid; gap: 2.25rem; padding: 0; }
+  .atlas-story-rail, .atlas-story-stage { display: none; }
+  .atlas-story-list { display: grid; grid-template-rows: none; gap: 2.25rem; padding: 0; }
+  .atlas-story-list .atlas-story-step { padding: 0; }
   .atlas-story-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 2.5rem; align-items: center; min-block-size: 0; }
   .atlas-story-step + .atlas-story-step { border: 0; }
   .atlas-static-frame { display: block; aspect-ratio: 3 / 2; }

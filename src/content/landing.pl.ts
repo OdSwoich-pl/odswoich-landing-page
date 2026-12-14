@@ -3,154 +3,125 @@ import { launchCategory, type LaunchCategory } from "@/content/launchCategory";
 import { applyPolishTypography } from "@/lib/polishTypography";
 import type { LandingContent } from "@/types/landing";
 
-const brandInCopy = siteMetadata.name.replace(" ", "\u00A0");
+const brand = siteMetadata.name;
 
 const rawLandingContent = (category: LaunchCategory) => ({
   navigation: {
     ariaLabel: "Główna nawigacja",
     items: [
+      { label: "O projekcie", target: "forLocals" },
       { label: "Jak to działa", target: "howItWorks" },
-      { label: "Dla szukających lokalnie", target: "forLocals" },
-      { label: "Dla lokalnych miejsc", target: "forLocalPlaces" },
+      { label: "Dla gospodarstw", target: "forLocalPlaces" },
       { label: "FAQ", target: "faq" },
+      { label: "Materiały do druku", target: "materials" },
     ],
   },
   hero: {
-    eyebrow: "Zapowiedź atlasu lokalnych miejsc",
+    eyebrow: "Łączymy miasto i wieś",
     title: brandHeadline,
     titleLines: brandHeadlineLines,
     description: category.hero.lead,
     primaryCta: {
       id: "hero-how-it-works",
-      label: "Zobacz, jak to będzie działać",
-      ariaLabel: "Zobacz, jak to będzie działać",
+      label: "Zobacz, jak to działa",
+      ariaLabel: "Zobacz, jak to działa",
       target: "howItWorks",
       variant: "primary",
     },
+    projectNote: "100% projekt społeczny",
     imageAlt: category.hero.alt,
-    imageLinkLabel: "Poznaj trzy kroki",
   },
-  why: {
-    eyebrow: `Dlaczego powstaje ${brandInCopy}?`,
-    title: "Można mieszkać tu od lat i nie znać tego miejsca.",
-    paragraphs: category.why,
+  forLocals: {
+    eyebrow: "O projekcie",
+    benefits: [
+      { id: "nearby", art: "rzodkiewka", title: "Blisko Ciebie", description: "Na bezpłatnej mapie znajdziesz pobliskie sady i pasieki." },
+      { id: "contact", art: "jablka", title: "Bez pośredników", description: "Zapytasz sadowniczkę, kiedy zaczyna zbiory." },
+      { id: "free", art: "miod", title: "Bez prowizji", description: "Cała kwota za zakupy trafi do gospodarza." },
+    ],
   },
   howItWorks: {
     eyebrow: "Jak to działa",
-    title: "Od miejsca do spotkania",
-    description: "Najpierw mapa i oferta w aplikacji. Potem rozmowa i odbiór u źródła.",
+    title: "Od mapy do spotkania",
+    description: "W sobotę pieczesz szarlotkę. Skąd wziąć jabłka prosto z sadu?",
     steps: [
       {
-        id: "find-nearby",
-        number: 1,
-        icon: "map-pin",
-        title: "Odkryjesz miejsce na mapie",
-        description: `Po starcie aplikacji ${brandInCopy} sprawdzisz na mapie, kto działa w twojej okolicy.`,
+        id: "find-nearby", number: 1, icon: "map-pin",
+        title: "Znajdź gospodarstwo w okolicy",
+        description: "Na mapie wybierz sad blisko domu albo po drodze z pracy.",
       },
       {
-        id: "check-offer",
-        number: 2,
-        icon: "search",
-        title: "Poznasz ofertę",
-        description: "Zobaczysz, co jest dostępne, zanim zaplanujesz wizytę.",
+        id: "check-offer", number: 2, icon: "search",
+        title: "Sprawdź ofertę",
+        description: "Zobacz, które odmiany jabłek są teraz dostępne i ile kosztuje kilogram.",
       },
       {
-        id: "contact-directly",
-        number: 3,
-        icon: "message-circle",
-        title: "Umówisz odbiór",
-        description: "O szczegóły zapytasz osobę, która prowadzi to miejsce. Wspólnie ustalicie, kiedy możesz zajrzeć.",
+        id: "contact-directly", number: 3, icon: "message-circle",
+        title: "Umów odbiór",
+        description: "Zapytaj sadowniczkę, które jabłka poleca do ciasta. Ustalcie, gdzie i kiedy się spotkacie.",
       },
     ],
   },
-  forLocals: {
-    eyebrow: "Dla ciebie",
-    title: "Odkryj miejsca po drodze.",
-    description: "Blisko domu, obok pracy, za następnym zakrętem. Poznaj ludzi, których możesz spotkać w swojej okolicy.",
-    benefits: [
-      {
-        id: "nearby-places",
-        icon: "map-pin",
-        title: "Blisko ciebie",
-        description: "Na mapie odkryjesz miejsca blisko domu, pracy lub po drodze.",
-      },
-      {
-        id: "source-information",
-        icon: "badge-info",
-        title: "Przed wizytą",
-        description: "Zobacz aktualną ofertę i zdecyduj, gdzie warto zajrzeć.",
-      },
-      {
-        id: "direct-conversation",
-        icon: "heart-handshake",
-        title: "Rozmowa u źródła",
-        description: "O to, czego nie ma w opisie, zapytasz bezpośrednio.",
-      },
-    ],
+  why: {
+    eyebrow: "Po co to robimy",
+    title: "Jedziesz po jabłka.",
+    emphasis: "Wracasz z przepisem.",
+    paragraphs: category.why,
   },
   forLocalPlaces: {
-    eyebrow: "Dla lokalnych miejsc",
-    title: "Daj się znaleźć sąsiadom.",
-    description: "Po starcie pokażesz sąsiadom, co oferujesz i jak do ciebie trafić. Na razie nie przyjmujemy zgłoszeń. Gdy otworzymy nabór, tutaj znajdziesz instrukcję dodania miejsca.",
+    eyebrow: "Dla gospodarstw",
+    title: "Masz gospodarstwo? Daj się poznać.",
+    description: "Sąsiedzi mijają Twoje gospodarstwo w drodze do pracy. Pokaż im, po co warto się zatrzymać.",
     benefits: [
-      {
-        id: "local-presence",
-        icon: "map-pin",
-        title: "Twoje miejsce",
-        description: "Opowiedz krótko o sobie i wskaż, gdzie można cię znaleźć.",
-      },
-      {
-        id: "current-offer",
-        icon: "badge-info",
-        title: "Co masz teraz",
-        description: "Pokaż, co jest dostępne, i daj znać, kiedy oferta się zmieni.",
-      },
-      {
-        id: "direct-questions",
-        icon: "message-circle",
-        title: "Kontakt z tobą",
-        description: "Odpowiadaj na pytania i ustalaj szczegóły z osobami z okolicy.",
-      },
+      { id: "profile", icon: "map-pin", title: "Twoje miejsce na mapie", description: "Założysz bezpłatny profil gospodarstwa, sadu lub pasieki." },
+      { id: "offer", icon: "sprout", title: "Co dziś w skrzynce?", description: "Dodasz zdjęcie, podasz cenę i zaznaczysz, co jest dostępne." },
+      { id: "direct", icon: "message-circle", title: "Bezpośredni kontakt", description: "Ustalisz z klientem, kiedy i gdzie odbierze zakupy." },
     ],
-    cta: {
-      id: "for-local-places-faq",
-      label: "Pytania o Od Swoich",
-      ariaLabel: "Pytania o Od Swoich",
-      target: "faq",
-      variant: "text",
-    },
+    imageAlt: "Pszczelarz pokazuje gościowi ramkę z ula w kwitnącym sadzie.",
+    availability: "Zanim ruszy mapa, daj się znaleźć na targu.",
+    cta: { id: "for-local-places-print", label: "Przygotuj materiały na targ", ariaLabel: "Przygotuj materiały na targ", target: "materials", variant: "primary" },
+    faqCta: { id: "for-local-places-faq", label: "Pytania o dołączenie", ariaLabel: "Pytania o dołączenie", target: "faq", variant: "text" },
+  },
+  materials: {
+    eyebrow: "Materiały do druku",
+    title: "Jak Cię znaleźć po targu?",
+    description: "Wpisz nazwę gospodarstwa i numer telefonu. Tabliczkę, cennik lub ulotki pobierzesz jako PDF do wydruku na papierze A4.",
+    sign: "Zrób tabliczkę",
+    flyer: "Przygotuj ulotki",
+    privacy: "Bez opłat i bez konta. Twoje dane zostają na urządzeniu.",
   },
   faq: {
     eyebrow: "FAQ",
     title: "Warto wiedzieć",
-    description: `Najważniejsze informacje o tym, jak będzie działać ${brandInCopy}.`,
+    description: "O starcie mapy, zakupach i zgłaszaniu gospodarstw.",
     items: [
       {
-        id: "direct-purchase",
-        question: `Czy w aplikacji ${brandInCopy} będzie można kupować?`,
-        answer:
-          `W aplikacji ${brandInCopy} znajdziesz miejsce i skontaktujesz się z osobą, która je prowadzi. Sam zakup, odbiór i płatność ustalicie już bezpośrednio między sobą.`,
+        id: "availability", question: "Czy mapa jest już dostępna?",
+        answer: "Jeszcze nie. Przygotowujemy mapę i pierwsze oferty. O starcie poinformujemy na tej stronie.",
       },
       {
-        id: "who-can-join",
-        question: "Kto będzie mógł dołączyć i jak zgłosić miejsce?",
+        id: "who-can-join", question: "Kto może dodać gospodarstwo?",
         answer: category.whoCanJoin,
       },
       {
-        id: "available-products",
-        question: "Co będzie można znaleźć?",
-        answer: category.availableOffer,
+        id: "free-access", question: `Czy korzystanie z ${brand} będzie bezpłatne?`,
+        answer: "Tak. Korzystanie z mapy, założenie profilu gospodarstwa i dodawanie ofert będą bezpłatne. Nie pobieramy prowizji od sprzedaży.",
       },
       {
-        id: "free-access",
-        question: `Czy korzystanie z aplikacji ${brandInCopy} będzie bezpłatne?`,
-        answer:
-          `Tak. Korzystanie z aplikacji ${brandInCopy} będzie bezpłatne. Chcemy, aby odkrywanie lokalnych miejsc i bezpośredni kontakt z ludźmi, którzy za nimi stoją, były dostępne dla każdego.`,
+        id: "direct-purchase", question: "Czy w aplikacji zrobię zakupy?",
+        answer: "Nie. W aplikacji znajdziesz gospodarstwo, sprawdzisz ofertę i skontaktujesz się z gospodarzem. Zakup, odbiór i płatność ustalicie bezpośrednio między sobą.",
       },
+      { id: "available-products", question: "Jakie produkty znajdę na mapie?", answer: category.availableOffer },
     ],
   },
+  community: {
+    title: "Przy stole jest",
+    emphasis: "miejsce.",
+    description: "A skąd są jabłka w Twojej szarlotce? Poleć nam ulubiony sad lub gospodarstwo z okolicy.",
+    linkLabel: "Dołącz do rozmowy na Telegramie",
+    imageAlt: "Cztery osoby śmieją się i rozmawiają przy wspólnym posiłku pod jabłonią.",
+  },
   footer: {
-    description: "Atlas lokalnych miejsc i ludzi, których warto poznać.",
+    description: "Dobre jedzenie zbliża ludzi.",
     navigationLabel: "Na tej stronie",
     socialLabel: "Znajdź nas",
   },
@@ -163,6 +134,7 @@ const nonVisualContentKeys = new Set([
   "target",
   "variant",
   "icon",
+  "art",
 ]);
 
 export function createLandingContent(category: LaunchCategory): LandingContent {

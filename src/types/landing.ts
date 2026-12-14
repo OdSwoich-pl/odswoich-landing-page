@@ -7,11 +7,12 @@ export type SiteLinkKey =
   | "howItWorks"
   | "forLocals"
   | "forLocalPlaces"
+  | "materials"
   | "faq";
 
 export type SocialChannel = "telegramChannel" | "telegramGroup" | "instagram" | "facebook" | "x" | "youtube";
 
-export type LandingCtaId = "hero-how-it-works" | "for-local-places-faq";
+export type LandingCtaId = "hero-how-it-works" | "for-local-places-print" | "for-local-places-faq";
 
 export type LandingIconName =
   | "map-pin"
@@ -31,7 +32,7 @@ export interface SocialLinkConfig {
 }
 
 export interface SiteConfig {
-  readonly name: "Od Swoich";
+  readonly name: "Od Swoich.pl";
   readonly copyrightYear: number;
   readonly locale: "pl-PL";
   readonly language: "pl";
@@ -86,11 +87,12 @@ export interface LandingContent {
     description: string;
     primaryCta: CtaContent;
     imageAlt: string;
-    imageLinkLabel: string;
+    projectNote: string;
   }>;
   readonly why: Readonly<{
     eyebrow: string;
     title: string;
+    emphasis: string;
     paragraphs: readonly string[];
   }>;
   readonly howItWorks: Readonly<{
@@ -101,22 +103,38 @@ export interface LandingContent {
   }>;
   readonly forLocals: Readonly<{
     eyebrow: string;
-    title: string;
-    description: string;
-    benefits: readonly BenefitItem[];
+    benefits: readonly { readonly id: string; readonly art: string; readonly title: string; readonly description: string }[];
   }>;
   readonly forLocalPlaces: Readonly<{
     eyebrow: string;
     title: string;
     description: string;
     benefits: readonly BenefitItem[];
+    availability: string;
     cta: CtaContent;
+    faqCta: CtaContent;
+    imageAlt: string;
+  }>;
+  readonly materials: Readonly<{
+    eyebrow: string;
+    title: string;
+    description: string;
+    sign: string;
+    flyer: string;
+    privacy: string;
   }>;
   readonly faq: Readonly<{
     eyebrow: string;
     title: string;
     description: string;
     items: readonly FaqItem[];
+  }>;
+  readonly community: Readonly<{
+    title: string;
+    emphasis: string;
+    description: string;
+    linkLabel: string;
+    imageAlt: string;
   }>;
   readonly footer: Readonly<{
     description: string;
